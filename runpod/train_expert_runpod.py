@@ -7,7 +7,25 @@ import sys
 import os
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
+# FIX: Check torch version for checkpoint security
 import torch
+torch_version = tuple(map(int, torch.__version__.split('.')[:2]))
+TORCH_VERSION_OK = torch_version >= (2, 6)
+
+if not TORCH_VERSION_OK:
+    print("=" * 70)
+    print(f"⚠ WARNING: torch {torch.__version__} detected")
+    print("HuggingFace Transformers requires torch >= 2.6 for checkpoint resumption")
+    print("Reason: Security vulnerability CVE-2025-32434 in torch.load")
+    print()
+    print("WORKAROUND: Training will continue but WITHOUT resuming from checkpoints")
+    print("(Model will train from scratch - existing checkpoints will be ignored)")
+    print()
+    print("To enable checkpoint resumption, upgrade torch:")
+    print("  pip install --upgrade 'torch>=2.6.0' 'torchvision>=0.21.0' --index-url https://download.pytorch.org/whl/cu121")
+    print("=" * 70)
+    print()
+
 import json
 import argparse
 from transformers import AutoTokenizer, AutoModelForCausalLM, TrainingArguments, Trainer, DataCollatorForLanguageModeling
@@ -160,9 +178,17 @@ def main():
         if checkpoints:
             # Get latest checkpoint by number
             checkpoints = sorted(checkpoints, key=lambda x: int(x.split('-')[1]))
-            checkpoint_dir = os.path.join(args.output_dir, checkpoints[-1])
-            print(f"Found checkpoint: {checkpoint_dir}")
-            print("Resuming from checkpoint...")
+            latest_checkpoint = os.path.join(args.output_dir, checkpoints[-1])
+            print(f"Found checkpoint: {latest_checkpoint}")
+
+            # Only resume if torch version is safe
+            if TORCH_VERSION_OK:
+                checkpoint_dir = latest_checkpoint
+                print("Resuming from checkpoint...")
+            else:
+                print("⚠ Skipping checkpoint resumption (torch version too old)")
+                print("Training will start from scratch to avoid security error")
+                print(f"To resume training, upgrade torch >= 2.6 first")
         else:
             print("No checkpoints found. Starting from scratch.")
     else:

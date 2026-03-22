@@ -1,0 +1,38 @@
+# EdgeMoE Framework Requirements
+# Updated for RunPod/Kaggle compatibility
+
+# Core dependencies (pinned for stability)
+torch==2.5.1  # Latest stable for CUDA 12.1 (2.6 not available yet)
+transformers==4.45.2  # Last version before torch 2.6 requirement
+accelerate==0.34.2  # Compatible with above versions
+sentencepiece>=0.1.99
+
+# LoRA and fine-tuning
+peft==0.12.0  # Compatible with transformers 4.45.2
+
+# Data handling
+datasets>=2.14.0
+numpy>=1.24.0
+
+# Utilities
+tqdm>=4.65.0
+psutil>=5.9.0
+
+# Web demo
+gradio>=4.0.0
+plotly>=5.14.0
+
+# Testing
+pytest>=7.4.0
+
+# Router and ONNX export (Week 18)
+model2vec>=0.7.0  # Lightweight embedding model for router
+onnx>=1.15.0  # ONNX model format
+onnxruntime>=1.17.0  # ONNX inference runtime
+
+# Note: Install with CUDA support on RunPod:
+# pip install -r requirements.txt --index-url https://download.pytorch.org/whl/cu121
+
+# Future dependencies (commented out for now)
+# memory-profiler>=0.61.0
+# llama-cpp-python

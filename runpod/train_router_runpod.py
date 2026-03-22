@@ -31,17 +31,37 @@ class DomainDataset(Dataset):
         self.max_length = max_length
         self.samples = []
 
-        for domain_id, filepath in data_files.items():
-            print(f"Loading domain {domain_id}: {filepath}")
+        # Check if using balanced format (single file with domain_id in each sample)
+        if len(data_files) == 1 and "all" in data_files:
+            filepath = data_files["all"]
+            print(f"Loading balanced dataset: {filepath}")
             with open(filepath, 'r', encoding='utf-8') as f:
                 for line in f:
                     data = json.loads(line)
                     self.samples.append({
                         'text': data['text'],
-                        'domain_id': domain_id
+                        'domain_id': data['domain_id']
                     })
+        else:
+            # Legacy format: separate files per domain
+            for domain_id, filepath in data_files.items():
+                print(f"Loading domain {domain_id}: {filepath}")
+                with open(filepath, 'r', encoding='utf-8') as f:
+                    for line in f:
+                        data = json.loads(line)
+                        self.samples.append({
+                            'text': data['text'],
+                            'domain_id': domain_id
+                        })
 
         print(f"Total samples: {len(self.samples):,}")
+
+        # Print domain distribution
+        from collections import Counter
+        dist = Counter(s['domain_id'] for s in self.samples)
+        print(f"Domain distribution:")
+        for domain_id in sorted(dist.keys()):
+            print(f"  Domain {domain_id}: {dist[domain_id]:,} ({dist[domain_id]/len(self.samples)*100:.1f}%)")
 
     def __len__(self):
         return len(self.samples)
@@ -132,17 +152,28 @@ def main():
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
-    # Load datasets
-    train_files = {
-        0: os.path.join(args.data_dir, "code/train.jsonl"),
-        1: os.path.join(args.data_dir, "general/train.jsonl"),
-        2: os.path.join(args.data_dir, "research/train.jsonl")
-    }
-    val_files = {
-        0: os.path.join(args.data_dir, "code/val.jsonl"),
-        1: os.path.join(args.data_dir, "general/val.jsonl"),
-        2: os.path.join(args.data_dir, "research/val.jsonl")
-    }
+    # Load datasets (supports both old structure and new balanced structure)
+    # Try new balanced structure first
+    balanced_train = os.path.join(args.data_dir, "train_balanced.jsonl")
+    balanced_val = os.path.join(args.data_dir, "val_balanced.jsonl")
+
+    if os.path.exists(balanced_train):
+        print(f"  Using balanced dataset format")
+        train_files = {"all": balanced_train}
+        val_files = {"all": balanced_val}
+    else:
+        # Fall back to old structure
+        print(f"  Using legacy dataset format")
+        train_files = {
+            0: os.path.join(args.data_dir, "code/train.jsonl"),
+            1: os.path.join(args.data_dir, "general/train.jsonl"),
+            2: os.path.join(args.data_dir, "research/train.jsonl")
+        }
+        val_files = {
+            0: os.path.join(args.data_dir, "code/val.jsonl"),
+            1: os.path.join(args.data_dir, "general/val.jsonl"),
+            2: os.path.join(args.data_dir, "research/val.jsonl")
+        }
 
     print("\n2. Loading training data...")
     train_dataset = DomainDataset(train_files, tokenizer)

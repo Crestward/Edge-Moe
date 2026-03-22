@@ -1,0 +1,31 @@
+{
+  "lru": {
+    "hits": 0,
+    "misses": 5,
+    "evictions": 3,
+    "hit_rate": 0.0,
+    "avg_load_time_ms": 83.30464363098145,
+    "total_accesses": 5
+  },
+  "load_time": {
+    "avg": 66.45973523457845,
+    "min": 61.53297424316406,
+    "max": 70.00017166137695,
+    "target": 150.0,
+    "status": "PASS"
+  },
+  "random": {
+    "hit_rate": 0.69,
+    "hits": 69,
+    "misses": 31,
+    "baseline": 0.33,
+    "status": "PASS"
+  },
+  "clustered": {
+    "hit_rate": 0.9,
+    "hits": 81,
+    "misses": 9,
+    "target": 0.6,
+    "status": "PASS"
+  }
+}

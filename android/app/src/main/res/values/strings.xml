@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EdgeMoE</string>
+    <string name="input_hint">Type your question here...</string>
+    <string name="generate_button">Generate Response</string>
+    <string name="loading">Loading model...</string>
+    <string name="ready">Model ready</string>
+    <string name="generating">Generating response...</string>
+    <string name="error">Error occurred</string>
+</resources>

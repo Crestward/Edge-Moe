@@ -1,0 +1,33 @@
+{
+  "router": {
+    "accuracy": 0.4444444444444444,
+    "correct": 4,
+    "total": 9,
+    "status": "FAIL"
+  },
+  "latency": {
+    "avg": 1477.8444444444444,
+    "min": 1418.4,
+    "max": 1751.6,
+    "p95": 1751.6,
+    "target": 2000.0,
+    "status": "PASS"
+  },
+  "quality": {
+    "status": "MANUAL_REVIEW"
+  },
+  "cache": {
+    "hit_rate": 0.8181818181818182,
+    "domain_distribution": {
+      "code": 9,
+      "general": 2,
+      "research": 0
+    },
+    "status": "PASS"
+  },
+  "breakdown": {
+    "avg_routing": 70.23333333333333,
+    "avg_cache": 20.266666666666666,
+    "avg_generation": 1388.2333333333336
+  }
+}

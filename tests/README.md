@@ -1,0 +1,1 @@
+# Tests\n\nTest scripts for EdgeMoE.\n\n## Files\n\n- `test_llama32_1b.py` - Base model tests\n- `test_edgemoe.py` - EdgeMoE system tests\n- `test_lfm2_2.6b.py` - LFM2 model tests\n- `demo.py` - Desktop demo\n\nRun tests:\n```bash\npython tests/test_llama32_1b.py\n```

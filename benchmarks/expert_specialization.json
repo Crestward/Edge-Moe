@@ -1,0 +1,33 @@
+{
+  "perplexities": {
+    "Expert 0 (Code)": {
+      "code": 2.054260580539703,
+      "general": 13.157078895568848,
+      "research": 18.05785930633545
+    },
+    "Expert 1 (General)": {
+      "code": 5.781289405822754,
+      "general": 9.763229384422303,
+      "research": 16.405627517700196
+    },
+    "Expert 2 (Research)": {
+      "code": 6.644271278381348,
+      "general": 13.97109926223755,
+      "research": 11.410905961990357
+    }
+  },
+  "validation": {
+    "Expert 0 (Code)": {
+      "delta_pct": 88.62400827423113,
+      "passed": true
+    },
+    "Expert 1 (General)": {
+      "delta_pct": 64.760327518193,
+      "passed": true
+    },
+    "Expert 2 (Research)": {
+      "delta_pct": 52.442745172241864,
+      "passed": true
+    }
+  }
+}
